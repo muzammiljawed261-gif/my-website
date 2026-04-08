@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Chat</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffe6f0;
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Falling flowers animation */
+        .flower {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-image: url('https://cdn-icons-png.flaticon.com/512/616/616408.png');
+            background-size: cover;
+            top: -50px;
+            animation-name: fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .chat-box {
+            background-color: #fff0f5;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            width: 350px;
+            max-width: 90%;
+            z-index: 1;
+            position: relative;
+        }
+        .message {
+            margin: 10px 0;
+            padding: 12px 15px;
+            border-radius: 20px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        .bot {
+            background-color: #ff4da6;
+            color: #fff;
+            align-self: flex-start;
+        }
+        .user {
+            background-color: #ffccf2;
+            color: #000;
+            align-self: flex-end;
+        }
+        input, button {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #ff4da6;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-box">
+        <div class="message bot" id="botIntro"></div>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button onclick="checkName()">Send</button>
+        <div id="chatOutput"></div>
+    </div>
+
+    <script>
+        // Falling flowers
+        for(let i=0; i<20; i++) {
+            let flower = document.createElement('div');
+            flower.className = 'flower';
+            flower.style.left = Math.random()*100 + 'vw';
+            flower.style.animationDuration = (5 + Math.random()*5) + 's';
+            flower.style.animationDelay = (Math.random()*5) + 's';
+            document.body.appendChild(flower);
+        }
+
+        // Slow typing effect
+        function typeMessage(message, className, container, callback) {
+            let i = 0;
+            let msgDiv = document.createElement('div');
+            msgDiv.className = `message ${className}`;
+            container.appendChild(msgDiv);
+
+            let interval = setInterval(() => {
+                msgDiv.textContent += message[i];
+                i++;
+                if(i >= message.length) {
+                    clearInterval(interval);
+                    if(callback) callback();
+                }
+            }, 80); // typing speed
+        }
+
+        // Bot intro message
+        const botIntro = document.getElementById('botIntro');
+        typeMessage("Nice to meet you 💖🌸\nPlease let me know your name…", "bot", botIntro.parentNode);
+
+        function checkName() {
+            const name = document.getElementById('nameInput').value.trim();
+            const chatOutput = document.getElementById('chatOutput');
+
+            if(name === "") {
+                alert("Please enter a name.");
+                return;
+            }
+
+            // User message
+            let userDiv = document.createElement('div');
+            userDiv.className = 'message user';
+            userDiv.textContent = name + " 💕";
+            chatOutput.appendChild(userDiv);
+
+            // Prepare bot reply
+            const x = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+            let reply = "";
+
+            if(x === "Fajar") {
+                reply = "I love you my baby 💖💖💖";
+            } else {
+                reply = "nikal doggiemon 😅🌸";
+            }
+
+            // Slow typing for bot reply
+            typeMessage(reply, "bot", chatOutput);
+
+            document.getElementById('nameInput').value = "";
+            chatOutput.scrollTop = chatOutput.scrollHeight;
+        }
+    </script>
+</body>
+</html>
